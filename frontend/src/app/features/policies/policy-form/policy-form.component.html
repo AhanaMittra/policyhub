@@ -1,0 +1,68 @@
+<div class="page-header">
+  <h1>{{ policyId ? 'Edit policy' : 'New policy' }}</h1>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="card form" novalidate>
+  <div class="grid">
+    <div class="field">
+      <label for="holderName">Holder name *</label>
+      <input id="holderName" formControlName="holderName" />
+      @if (errorFor('holderName'); as e) { <small class="error">{{ e }}</small> }
+    </div>
+
+    <div class="field">
+      <label for="holderEmail">Email *</label>
+      <input id="holderEmail" type="email" formControlName="holderEmail" />
+      @if (errorFor('holderEmail'); as e) { <small class="error">{{ e }}</small> }
+    </div>
+
+    <div class="field">
+      <label for="holderPhone">Phone</label>
+      <input id="holderPhone" formControlName="holderPhone" placeholder="10 digits" />
+      @if (errorFor('holderPhone'); as e) { <small class="error">{{ e }}</small> }
+    </div>
+
+    <div class="field">
+      <label for="policyType">Policy type *</label>
+      <select id="policyType" formControlName="policyType">
+        @for (t of types; track t) {
+          <option [value]="t">{{ t }}</option>
+        }
+      </select>
+      @if (errorFor('policyType'); as e) { <small class="error">{{ e }}</small> }
+    </div>
+
+    <div class="field">
+      <label for="sumInsured">Sum insured (₹) *</label>
+      <input id="sumInsured" type="number" min="10000" step="1000" formControlName="sumInsured" />
+      @if (errorFor('sumInsured'); as e) { <small class="error">{{ e }}</small> }
+    </div>
+
+    <div class="field">
+      <label for="startDate">Start date *</label>
+      <input id="startDate" type="date" formControlName="startDate" />
+      @if (errorFor('startDate'); as e) { <small class="error">{{ e }}</small> }
+    </div>
+
+    <div class="field">
+      <label for="endDate">End date *</label>
+      <input id="endDate" type="date" formControlName="endDate" />
+      @if (errorFor('endDate'); as e) { <small class="error">{{ e }}</small> }
+      @if (dateRangeError) { <small class="error">End date must be after start date.</small> }
+    </div>
+  </div>
+
+  <div class="premium-box">
+    Estimated annual premium:
+    <strong>
+      @if (premium() !== null) { {{ premium() | currency: 'INR' }} } @else { — }
+    </strong>
+  </div>
+
+  <div class="actions">
+    <a class="btn" [routerLink]="policyId ? ['/policies', policyId] : ['/policies']">Cancel</a>
+    <button class="btn btn-primary" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Saving…' : 'Save policy' }}
+    </button>
+  </div>
+</form>

@@ -1,0 +1,30 @@
+@if (policy(); as p) {
+  <div class="page-header">
+    <h1>{{ p.policyNumber }} <span [class]="'badge badge-' + p.status.toLowerCase()">{{ p.status }}</span></h1>
+    <a routerLink="/policies" class="btn">‹ Back to list</a>
+  </div>
+
+  <div class="card">
+    <dl class="details">
+      <dt>Holder</dt><dd>{{ p.holderName }}</dd>
+      <dt>Email</dt><dd>{{ p.holderEmail }}</dd>
+      <dt>Phone</dt><dd>{{ p.holderPhone || '—' }}</dd>
+      <dt>Type</dt><dd>{{ p.policyType }}</dd>
+      <dt>Sum insured</dt><dd>{{ p.sumInsured | currency: 'INR' : 'symbol' : '1.0-0' }}</dd>
+      <dt>Annual premium</dt><dd><strong>{{ p.premium | currency: 'INR' }}</strong></dd>
+      <dt>Period</dt><dd>{{ p.startDate | date: 'mediumDate' }} – {{ p.endDate | date: 'mediumDate' }}</dd>
+      <dt>Created</dt><dd>{{ p.createdAt | date: 'medium' }}</dd>
+      <dt>Last updated</dt><dd>{{ p.updatedAt | date: 'medium' }}</dd>
+    </dl>
+
+    <div class="actions">
+      @if (p.status !== 'CANCELLED') {
+        <a class="btn btn-primary" [routerLink]="['/policies', p.id, 'edit']">Edit</a>
+        <button class="btn btn-warning" (click)="cancelPolicy(p)">Cancel policy</button>
+      }
+      <button class="btn btn-danger" (click)="deletePolicy(p)">Delete</button>
+    </div>
+  </div>
+} @else {
+  <p class="muted">Loading…</p>
+}

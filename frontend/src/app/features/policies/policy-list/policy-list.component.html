@@ -1,0 +1,62 @@
+<div class="page-header">
+  <h1>Policies</h1>
+  <a routerLink="/policies/new" class="btn btn-primary">+ New policy</a>
+</div>
+
+<form [formGroup]="filters" class="filters card">
+  <input type="search" formControlName="q" placeholder="Search by policy number or holder name" />
+  <select formControlName="type">
+    <option value="">All types</option>
+    @for (t of types; track t) {
+      <option [value]="t">{{ t }}</option>
+    }
+  </select>
+  <select formControlName="status">
+    <option value="">All statuses</option>
+    @for (s of statuses; track s) {
+      <option [value]="s">{{ s }}</option>
+    }
+  </select>
+  <button type="button" class="btn" (click)="clearFilters()">Clear</button>
+</form>
+
+@if (loading()) {
+  <p class="muted">Loading…</p>
+} @else if (policies().length === 0) {
+  <p class="muted">No policies found.</p>
+} @else {
+  <div class="card table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Policy no.</th>
+          <th>Holder</th>
+          <th>Type</th>
+          <th class="num">Sum insured</th>
+          <th class="num">Premium</th>
+          <th>Valid till</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of policies(); track p.id) {
+          <tr class="clickable" [routerLink]="['/policies', p.id]">
+            <td>{{ p.policyNumber }}</td>
+            <td>{{ p.holderName }}</td>
+            <td>{{ p.policyType }}</td>
+            <td class="num">{{ p.sumInsured | currency: 'INR' : 'symbol' : '1.0-0' }}</td>
+            <td class="num">{{ p.premium | currency: 'INR' }}</td>
+            <td>{{ p.endDate | date: 'mediumDate' }}</td>
+            <td><span [class]="'badge badge-' + p.status.toLowerCase()">{{ p.status }}</span></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <button class="btn" (click)="goTo(page() - 1)" [disabled]="page() === 0">‹ Previous</button>
+    <span>Page {{ page() + 1 }} of {{ totalPages() }} · {{ totalElements() }} policies</span>
+    <button class="btn" (click)="goTo(page() + 1)" [disabled]="page() + 1 >= totalPages()">Next ›</button>
+  </div>
+}

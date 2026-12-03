@@ -1,0 +1,15 @@
+<header class="navbar">
+  <a routerLink="/policies" class="brand">PolicyHub</a>
+  <nav>
+    <a routerLink="/policies" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Policies</a>
+    <a routerLink="/policies/new" routerLinkActive="active">New policy</a>
+  </nav>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
+
+@if (notifications.message(); as msg) {
+  <div class="toast" (click)="notifications.clear()">{{ msg }}</div>
+}
